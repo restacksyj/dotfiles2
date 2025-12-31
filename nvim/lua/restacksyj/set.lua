@@ -47,11 +47,10 @@ vim.g.maplocalleader = ","
 -- Custom restacksyj vim options as provided by nvim-ufo
 vim.opt.foldcolumn = "1" -- '0' is not bad
 
-vim.opt.foldlevel = 99 -- Using ufo provider need a large value, feel free to decrease the value
+vim.opt.foldlevel = 99   -- Using ufo provider need a large value, feel free to decrease the value
 vim.opt.foldlevelstart = -1
 vim.opt.foldenable = true
 vim.opt.formatoptions:remove({ "c", "r", "o" })
 
 vim.opt.fixeol = false
 vim.opt.nrformats:append("alpha")
-

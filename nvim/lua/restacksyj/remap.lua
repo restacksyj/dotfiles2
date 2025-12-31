@@ -9,10 +9,10 @@ vim.keymap.set("n", "N", "Nzzzv")
 
 
 vim.keymap.set("x", "<leader>p", [["_dP]])
-vim.keymap.set({"n", "v"}, "<leader>y", [["+y]])
+vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 vim.keymap.set("n", "<leader>Y", [["+Y]])
 
-vim.keymap.set({"n", "v"}, "<leader>d", [["_d]])
+vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 
 vim.keymap.set("n", "H", "^")
 vim.keymap.set("n", "L", "$")
@@ -43,6 +43,7 @@ vim.keymap.set("n", "<leader>ye", "<cmd>%y+<CR>")
 vim.keymap.set("n", "<leader>fp", "<cmd>echo expand('%:p')<CR>")
 -- vim.keymap.set("n", "<leader>yfp", "<cmd>let @+ = @%:p | echo 'Copied filepath'<CR>")
 vim.keymap.set("n", "<leader>yfp", "<cmd>let @+ = expand('%:p') | echo 'Copied filepath'<CR>")
+vim.keymap.set("n", "<leader>yfn", "<cmd>let @+ = expand('%') | echo 'Copied filename'<CR>")
 
 --vim.keymap.set("n", "\\", ":Neotree reveal toggle<CR>", { silent = true })
 -- vim.keymap.set("n", "<leader>m", require("treesj").toggle)

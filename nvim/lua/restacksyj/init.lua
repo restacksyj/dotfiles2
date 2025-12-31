@@ -7,42 +7,50 @@ local autocmd = vim.api.nvim_create_autocmd
 local yank_group = augroup("HighlightYank", {})
 local go_group = augroup("go_group", {})
 
+-- for commenting tss/jsx files
+local get_option = vim.filetype.get_option
+vim.filetype.get_option = function(filetype, option)
+  return option == "commentstring"
+      and require("ts_context_commentstring.internal").calculate_commentstring()
+      or get_option(filetype, option)
+end
+
 vim.filetype.add({
-    extension = {
-        templ = 'templ',
-    }
+  extension = {
+    templ = 'templ',
+  }
 })
 
 autocmd("TextYankPost", {
-	group = yank_group,
-	pattern = "*",
-	callback = function()
-		vim.highlight.on_yank({
-			higroup = "IncSearch",
-			timeout = 40,
-		})
-		local cursor = vim.fn.getpos(".")
-		if vim.v.event.operator == "y" then
-			vim.fn.setpos(".", cursor_pos)
-		end
-	end,
+  group = yank_group,
+  pattern = "*",
+  callback = function()
+    vim.highlight.on_yank({
+      higroup = "IncSearch",
+      timeout = 40,
+    })
+    local cursor = vim.fn.getpos(".")
+    if vim.v.event.operator == "y" then
+      vim.fn.setpos(".", cursor_pos)
+    end
+  end,
 })
 
 autocmd("BufWritePre", {
-	group = go_group,
-	pattern = "*.go",
-	callback = function()
-		-- require("go.format").gofmt()
-		-- require("go.format").goimport()
-	end,
+  group = go_group,
+  pattern = "*.go",
+  callback = function()
+    -- require("go.format").gofmt()
+    -- require("go.format").goimport()
+  end,
 })
 
 autocmd({ "VimEnter", "CursorMoved" }, {
-	group = yank_group,
-	pattern = "*",
-	callback = function()
-		cursor_pos = vim.fn.getpos(".")
-	end,
+  group = yank_group,
+  pattern = "*",
+  callback = function()
+    cursor_pos = vim.fn.getpos(".")
+  end,
 })
 
 augroup("OilLocalCwd", { clear = true })
